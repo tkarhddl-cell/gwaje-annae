@@ -53,6 +53,8 @@
   .head .hello { margin-top: 2px; color: var(--muted); font-size: 0.95rem; }
   .save { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; min-height: 44px; padding: 8px 16px; font: inherit; font-size: 0.95rem; font-weight: 700;
     color: var(--accent); background: var(--card); border: 1.5px solid var(--accent); border-radius: 10px; cursor: pointer; }
+  .save { text-decoration: none; }
+  .save[hidden] { display: none; }
   .save:active { background: var(--soft); }
   .save svg { width: 1.1em; height: 1.1em; }
 
@@ -197,7 +199,7 @@
     <h1>방학 전 필수 과제 LIST</h1>
     <p class="sub">안 하면 생기부가 텅텅 비는 순서대로!!</p>
     <p class="hello">시험 치느라 고생했어요. 이제부터 생기부 작성의 시간!</p>
-    <button type="button" class="save" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>이 페이지 내려받기</button>
+    <a class="save" id="save" href="https://tkarhddl-cell.github.io/gwaje-annae/index.html" download="방학전_필수과제_LIST.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>이 페이지 내려받기</a>
   </div>
 
   <nav aria-label="과제 목록">
@@ -482,26 +484,10 @@
     document.querySelectorAll("main > section").forEach(function (sec) { io.observe(sec); });
   })();
 
-  // 이 페이지를 파일로 내려받기 (인터넷이 없어도 열 수 있게)
+  // 내려받기 단추는 학생용 주소에서만 보임 (다른 곳에서는 내려받기가 막혀 있음)
   (function () {
     var btn = document.getElementById("save");
-    if (!btn) return;
-    function give(text) {
-      var url = URL.createObjectURL(new Blob([text], { type: "text/html;charset=utf-8" }));
-      var a = document.createElement("a");
-      a.href = url; a.download = "방학전_필수과제_LIST.html";
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-    }
-    function fromPage() { return "<!DOCTYPE html>
-" + document.documentElement.outerHTML; }
-    btn.addEventListener("click", function () {
-      if (!/^https?:/.test(location.protocol) || !window.fetch) { give(fromPage()); return; }
-      fetch(location.href, { cache: "no-store" })
-        .then(function (r) { if (!r.ok) throw 0; return r.text(); })
-        .then(function (t) { give(t.indexOf('id="save"') > -1 ? t : fromPage()); })
-        .catch(function () { give(fromPage()); });
-    });
+    if (btn && location.hostname !== "tkarhddl-cell.github.io") btn.hidden = true;
   })();
 </script>
 </body>
